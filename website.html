@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全植共创厨房 | Campbell Plant-Based Nutrition</title>
+    <meta name="description" content="融合科学实证与东方养生智慧，构建适合中国人、平衡身心、回归自然的全植物饮食体系。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Noto Sans SC', sans-serif; 
+            background-color: #FDFBF7; 
+            color: #2C2825; 
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif, h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Noto Serif SC', serif; 
+        }
+        ::selection { 
+            background-color: #5A6B4C; 
+            color: #FDFBF7; 
+        }
+        
+        /* Accordion transition styles */
+        .accordion-content { 
+            transition: all 0.3s ease-in-out; 
+            max-height: 0; 
+            opacity: 0;
+            overflow: hidden; 
+        }
+        .accordion-content.open { 
+            max-height: 800px; 
+            opacity: 1;
+            padding-bottom: 2rem;
+            padding-top: 0.5rem;
+        }
+        .accordion-icon { 
+            transition: transform 0.3s ease; 
+        }
+        .accordion-trigger.active .accordion-icon { 
+            transform: rotate(180deg); 
+            color: #5A6B4C; 
+        }
+        .accordion-trigger.active { 
+            color: #5A6B4C; 
+        }
+
+        /* Navbar ring animation */
+        .nav-active-ring {
+            box-shadow: 0 0 0 4px rgba(90, 107, 76, 0.2);
+            border-radius: 1.5rem;
+            transition: all 1s ease;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-[#2C2825]">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/80 backdrop-blur-xl border-b border-[#EAE5D9] transition-all duration-300">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-4 group">
+                    <div class="text-[#5A6B4C] transition-transform duration-700 group-hover:rotate-180">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a5 5 0 0 0 0 10 5 5 0 0 1 0 10"></path>
+                            <circle cx="12" cy="7" r="1" fill="currentColor"></circle>
+                            <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-medium tracking-widest text-[#2C2825]">全植共创厨房</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#8C7A6B] mt-1">Whole Plant Kitchen</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden xl:flex items-center gap-10">
+                    <a href="#ideas" class="nav-link group relative flex flex-col items-center py-2">
+                        <span class="font-sans text-sm font-medium text-[#4A4036] tracking-wider transition-colors duration-300 group-hover:text-[#5A6B4C]">核心理念</span>
+                        <span class="absolute -bottom-1 w-0 h-[1px] bg-[#5A6B4C] transition-all duration-500 ease-out group-hover:w-full"></span>
+                    </a>
+                    <a href="#science" class="nav-link group relative flex flex-col items-center py-2">
+                        <span class="font-sans text-sm font-medium text-[#4A4036] tracking-wider transition-colors duration-300 group-hover:text-[#5A6B4C]">营养科学</span>
+                        <span class="absolute -bottom-1 w-0 h-[1px] bg-[#5A6B4C] transition-all duration-500 ease-out group-hover:w-full"></span>
+                    </a>
+                    <a href="#food" class="nav-link group relative flex flex-col items-center py-2">
+                        <span class="font-sans text-sm font-medium text-[#4A4036] tracking-wider transition-colors duration-300 group-hover:text-[#5A6B4C]">食材库</span>
+                        <span class="absolute -bottom-1 w-0 h-[1px] bg-[#5A6B4C] transition-all duration-500 ease-out group-hover:w-full"></span>
+                    </a>
+                    <a href="#guide" class="nav-link group relative flex flex-col items-center py-2">
+                        <span class="font-sans text-sm font-medium text-[#4A4036] tracking-wider transition-colors duration-300 group-hover:text-[#5A6B4C]">饮食指南</span>
+                        <span class="absolute -bottom-1 w-0 h-[1px] bg-[#5A6B4C] transition-all duration-500 ease-out group-hover:w-full"></span>
+                    </a>
+                    <a href="#course" class="nav-link group relative flex flex-col items-center py-2">
+                        <span class="font-sans text-sm font-medium text-[#4A4036] tracking-wider transition-colors duration-300 group-hover:text-[#5A6B4C]">课程安排</span>
+                        <span class="absolute -bottom-1 w-0 h-[1px] bg-[#5A6B4C] transition-all duration-500 ease-out group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="xl:hidden p-2 text-[#4A4036] hover:text-[#5A6B4C] transition-colors">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="xl:hidden overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0 py-0">
+                <div class="flex flex-col gap-6">
+                    <a href="#ideas" class="mobile-nav-link text-[#4A4036] font-sans text-lg tracking-wider hover:text-[#5A6B4C] transition-colors flex items-center gap-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#EAE5D9] transition-colors"></span>
+                        <span>核心理念</span>
+                    </a>
+                    <a href="#science" class="mobile-nav-link text-[#4A4036] font-sans text-lg tracking-wider hover:text-[#5A6B4C] transition-colors flex items-center gap-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#EAE5D9] transition-colors"></span>
+                        <span>营养科学</span>
+                    </a>
+                    <a href="#food" class="mobile-nav-link text-[#4A4036] font-sans text-lg tracking-wider hover:text-[#5A6B4C] transition-colors flex items-center gap-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#EAE5D9] transition-colors"></span>
+                        <span>食材库</span>
+                    </a>
+                    <a href="#guide" class="mobile-nav-link text-[#4A4036] font-sans text-lg tracking-wider hover:text-[#5A6B4C] transition-colors flex items-center gap-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#EAE5D9] transition-colors"></span>
+                        <span>饮食指南</span>
+                    </a>
+                    <a href="#course" class="mobile-nav-link text-[#4A4036] font-sans text-lg tracking-wider hover:text-[#5A6B4C] transition-colors flex items-center gap-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#EAE5D9] transition-colors"></span>
+                        <span>课程安排</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-32 flex items-center justify-center overflow-hidden bg-[#FDFBF7]">
+        <div class="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-[#F4EFE6]/50 to-transparent rounded-full blur-[100px] opacity-60"></div>
+        <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center max-w-5xl">
+            <div class="inline-flex flex-col items-center justify-center mb-12">
+                <div class="w-[1px] h-16 bg-gradient-to-b from-transparent to-[#A67C52] mb-6"></div>
+                <span class="text-[#8C7A6B] uppercase tracking-[0.3em] text-xs font-sans">Campbell Plant-Based Nutrition</span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-medium text-[#2C2825] mb-8 leading-[1.15] tracking-wide">
+                东方智慧 · <span class="text-[#5A6B4C]">科学植物饮食</span>
+            </h1>
+            <p class="font-sans text-lg md:text-xl text-[#6B5A4D] max-w-3xl mx-auto mb-16 leading-relaxed font-light">
+                融合科学实证与东方养生智慧，构建适合中国人、平衡身心、回归自然的全植物饮食体系。
+            </p>
+            <div class="flex flex-col items-center justify-center space-y-8">
+                <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-sm md:text-base font-serif text-[#4A4036]">
+                    <span>一物全体</span><span class="w-1 h-1 rounded-full bg-[#A67C52]/50"></span>
+                    <span>身土不二</span><span class="w-1 h-1 rounded-full bg-[#A67C52]/50"></span>
+                    <span>阴阳平衡</span><span class="w-1 h-1 rounded-full bg-[#A67C52]/50"></span>
+                    <span>天然有机</span><span class="w-1 h-1 rounded-full bg-[#A67C52]/50"></span>
+                    <span>药食同源</span>
+                </div>
+                <a href="#ideas" class="group relative inline-flex items-center justify-center px-10 py-4 bg-[#2C2825] text-[#FDFBF7] text-sm tracking-widest uppercase overflow-hidden transition-all duration-500 hover:bg-[#5A6B4C]">
+                    <span class="relative z-10 transition-transform duration-500 group-hover:-translate-y-10">了解核心理念</span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center translate-y-10 transition-transform duration-500 group-hover:translate-y-0">探索平衡之道</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Section: 自然之味 -->
+    <section class="py-24 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2 relative">
+                <!-- 装饰性背景太极纹理 -->
+                <div class="absolute -left-12 -top-12 text-[#EAE5D9] opacity-50 z-0">
+                    <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a5 5 0 0 0 0 10 5 5 0 0 1 0 10"></path>
+                    </svg>
+                </div>
+                <!-- 用户上传的图片位：木托盘蔬菜 (自然之味) -->
+                <div class="relative z-10 w-full aspect-[4/3] rounded-2xl bg-[#F4EFE6] border border-[#EAE5D9] flex flex-col items-center justify-center overflow-hidden shadow-xl group">
+                    <!-- 如果图片加载失败或未放入，显示提示文字 -->
+                    <img src="./images/nature-taste.jpg" alt="自然之味饮食教育" class="absolute inset-0 w-full h-full object-cover z-20 group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="z-10 flex flex-col items-center justify-center p-6 text-center" style="display: none;">
+                        <i data-lucide="image" class="w-8 h-8 text-[#A67C52] mb-3 opacity-50"></i>
+                        <p class="text-[#8C7A6B] text-xs tracking-widest leading-loose">
+                            [图片占位符]<br/>请将您上传的<strong class="text-[#A67C52]">木托盘蔬菜图</strong><br/>命名为 <code>nature-taste.jpg</code> 并放入 images 文件夹
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+                <h2 class="font-serif text-4xl lg:text-5xl text-[#2C2825] tracking-wide mb-2">自然之味·饮食教育</h2>
+                <p class="text-[#8C7A6B] font-serif text-xl tracking-[0.2em] mb-6">阴阳调和 · 有机生活</p>
+                <div class="w-12 h-[1px] bg-[#A67C52] mx-auto lg:mx-0 mb-8"></div>
+                <p class="font-sans text-[#6B5A4D] font-light leading-relaxed tracking-wide">
+                    天然有机 · 从农场到餐桌。<br/><br/>
+                    我们坚信，顺应自然规律不仅是身体的需要，更是心灵的疗愈。通过饮食教育，让每一道天然的食材在餐盘上达到阴阳平衡。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideas Section: 阴阳五行 & 五大核心理念 -->
+    <section id="ideas" class="py-32 bg-[#F4EFE6]">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-20 relative max-w-2xl mx-auto">
+                <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">顺应季节饮食教育工作室</h2>
+                <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Yin-Yang & Five Elements Philosophy</p>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#A67C52] to-transparent mx-auto mt-8"></div>
+            </div>
+            
+            <!-- 对应用户图片的五张竖向卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 max-w-7xl mx-auto">
+                <!-- 1. 春夏秋冬 -->
+                <div class="bg-[#FDFBF7] p-8 rounded-xl border border-[#D9C8A9] flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg">
+                    <div class="mb-6 text-[#A67C52]"><i data-lucide="leaf" class="w-12 h-12 stroke-[1.5]"></i></div>
+                    <div class="w-full border-b border-[#EAE5D9] pb-4 mb-4">
+                        <h3 class="font-serif text-xl font-medium text-[#2C2825] tracking-widest">春夏秋冬</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#8C7A6B] font-light leading-relaxed">春生夏长，秋收冬藏。顺应四时变化，调整餐盘结构。</p>
+                </div>
+                
+                <!-- 2. 顺应季节 -->
+                <div class="bg-[#FDFBF7] p-8 rounded-xl border border-[#D9C8A9] flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg">
+                    <div class="mb-6 text-[#A67C52]">
+                        <!-- 用花朵/太阳代表夏天和莲叶 -->
+                        <i data-lucide="flower-2" class="w-12 h-12 stroke-[1.5]"></i>
+                    </div>
+                    <div class="w-full border-b border-[#EAE5D9] pb-4 mb-4">
+                        <h3 class="font-serif text-xl font-medium text-[#2C2825] tracking-widest">顺应季节</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#8C7A6B] font-light leading-relaxed">吃在当季，感受土地的节律。夏季清热，冬季温补。</p>
+                </div>
+                
+                <!-- 3. 中土不二 -->
+                <div class="bg-[#FDFBF7] p-8 rounded-xl border border-[#D9C8A9] flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg">
+                    <div class="mb-6 text-[#A67C52]">
+                        <!-- 太极图 -->
+                        <svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" opacity="0.3"/>
+                            <path d="M12 2a10 10 0 0 0 0 20 5 5 0 0 0 0-10 5 5 0 0 1 0-10z"/>
+                            <circle cx="12" cy="7" r="1.5" fill="#FDFBF7"/>
+                            <circle cx="12" cy="17" r="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="w-full border-b border-[#EAE5D9] pb-4 mb-4">
+                        <h3 class="font-serif text-xl font-medium text-[#2C2825] tracking-widest">中土不二</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#8C7A6B] font-light leading-relaxed">身土不二，吃当地的食物。脾胃为中土，万物化生之源。</p>
+                </div>
+                
+                <!-- 4. 阴阳平衡 -->
+                <div class="bg-[#FDFBF7] p-8 rounded-xl border border-[#D9C8A9] flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg">
+                    <div class="mb-6 text-[#A67C52]"><i data-lucide="wheat" class="w-12 h-12 stroke-[1.5]"></i></div>
+                    <div class="w-full border-b border-[#EAE5D9] pb-4 mb-4">
+                        <h3 class="font-serif text-xl font-medium text-[#2C2825] tracking-widest">阴阳平衡</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#8C7A6B] font-light leading-relaxed">寒热温凉，五味调和。用全谷物与植物蛋白达致身心平衡。</p>
+                </div>
+                
+                <!-- 5. 天然有机 -->
+                <div class="bg-[#FDFBF7] p-8 rounded-xl border border-[#D9C8A9] flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg">
+                    <div class="mb-6 text-[#A67C52]"><i data-lucide="tree-pine" class="w-12 h-12 stroke-[1.5]"></i></div>
+                    <div class="w-full border-b border-[#EAE5D9] pb-4 mb-4">
+                        <h3 class="font-serif text-xl font-medium text-[#2C2825] tracking-widest">天然有机</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#8C7A6B] font-light leading-relaxed">拒绝工业添加，保留食物本真的生命力，如松柏般长青。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Systems Section -->
+    <section class="py-32 bg-[#F4EFE6]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-20 relative max-w-2xl mx-auto">
+                <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">三大核心体系</h2>
+                <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Three Core Systems</p>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#A67C52] to-transparent mx-auto mt-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                <div class="lg:col-span-3 bg-[#FDFBF7] p-12 border border-[#EAE5D9] transition-all hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)]">
+                    <h3 class="font-serif text-2xl font-medium text-[#2C2825] mb-6 text-center">全植共创厨房 · 核心业务</h3>
+                    <p class="font-sans text-center text-[#5A6B4C] mb-8 tracking-widest text-sm">100%纯天然全植物饮食教学空间</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="space-y-4">
+                            <h4 class="font-sans text-[#A67C52] text-sm uppercase tracking-widest border-b border-[#EAE5D9] pb-2">教学模块</h4>
+                            <ul class="space-y-3 font-sans text-[15px] text-[#6B5A4D] font-light">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 料理 · 发酵 · 甜品 · 汤品</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 天然调味品与酱汁</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 中西国际料理</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 香料深度开发</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="font-sans text-[#A67C52] text-sm uppercase tracking-widest border-b border-[#EAE5D9] pb-2">服务对象</h4>
+                            <ul class="space-y-3 font-sans text-[15px] text-[#6B5A4D] font-light">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 传统餐饮转型指导</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 私人 / 团队定制</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 医务工作团队定制</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="font-sans text-[#A67C52] text-sm uppercase tracking-widest border-b border-[#EAE5D9] pb-2">课程形式</h4>
+                            <ul class="space-y-3 font-sans text-[15px] text-[#6B5A4D] font-light">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 系统线上课程</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-[#5A6B4C]"></i> 线下沉浸式生活营</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#FDFBF7] p-10 border border-[#EAE5D9] lg:col-span-1">
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">T. Colin Campbell</h3>
+                    <p class="font-sans text-[15px] text-[#6B5A4D] font-light leading-relaxed">柯林·坎贝尔的营养整体论。提倡全植物、全食物、全谷物饮食。拒绝拆分式补充，基于中国健康调查核心研究。</p>
+                </div>
+
+                <div class="bg-[#FDFBF7] p-10 border border-[#EAE5D9] lg:col-span-2">
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">Macrobiotics 平衡饮食</h3>
+                    <p class="font-sans text-[15px] text-[#6B5A4D] font-light leading-relaxed">
+                        阴阳平衡、顺天时，调阴阳；循古法，食本源。<br/>
+                        将东方哲学与日常餐盘结合，通向长寿与高质量生命的生活方式。人类的健康与命运，取决于顺应自然与遵循法则的天道。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Section -->
+    <section id="science" class="py-32 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-20 relative max-w-2xl mx-auto">
+                <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">营养科学</h2>
+                <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Plant-Based Nutrition</p>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#A67C52] to-transparent mx-auto mt-8"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-2">
+                <div class="border-b border-[#EAE5D9] mb-4">
+                    <button class="accordion-trigger active w-full flex items-center justify-between font-serif text-xl md:text-2xl font-medium hover:text-[#5A6B4C] py-6 transition-colors text-left" aria-expanded="true">
+                        T. Colin Campbell 的营养整体论
+                        <i data-lucide="chevron-down" class="accordion-icon w-6 h-6"></i>
+                    </button>
+                    <div class="accordion-content open">
+                        <div class="space-y-8 font-sans text-[15px] text-[#6B5A4D] font-light leading-[1.8]">
+                            <div>
+                                <h4 class="font-serif text-lg text-[#5A6B4C] mb-2">核心思想 Core Idea</h4>
+                                <p>健康的真谛在于选择完整、天然的食物，它们如何作为一个整体来滋养我们的身体，而非拆分地"吃药"式补充单一营养素。传统观念里总觉得大鱼大肉有营养，但《中国健康调查》发现真正让人体健康不生病的，恰恰是全植物、全食物、全谷物为基础的天然饮食。</p>
+                            </div>
+                            <div class="pl-6 border-l-2 border-[#EAE5D9]">
+                                <h4 class="font-serif text-lg text-[#A67C52] mb-2">现代人的两大问题</h4>
+                                <p class="mb-2"><strong class="font-medium text-[#2C2825]">营养不良：</strong>不是没吃饱，而是膳食纤维、植物化学物等"全食物营养"摄入不足。</p>
+                                <p><strong class="font-medium text-[#2C2825]">营养过剩：</strong>热量、脂肪、动物蛋白摄入过多，身体负担过重引发慢性病。</p>
+                            </div>
+                            <div class="bg-[#F9F7F1] p-6">
+                                <h4 class="font-serif text-lg text-[#2C2825] mb-2">实践建议</h4>
+                                <p>别光想着补什么营养素，要多想想整体吃什么！把饭碗里的肉减少一半，换成豆类、蔬菜、全谷物，用完整的天然食物滋养身体。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="py-32 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-20 relative max-w-2xl mx-auto">
+                <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">全植食材库</h2>
+                <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Whole Plant Library</p>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#A67C52] to-transparent mx-auto mt-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 max-w-5xl mx-auto border border-[#EAE5D9]">
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] lg:border-r lg:border-b border-[#EAE5D9] md:border-r max-md:border-b">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Whole Grains</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">全谷杂粮</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">糙米、小米、燕麦、藜麦、玉米、全麦等</p>
+                </div>
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] lg:border-r lg:border-b border-[#EAE5D9] max-md:border-b">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Beans & Legumes</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">豆类蛋白</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">黄豆、黑豆、豆腐、鹰嘴豆、味噌等</p>
+                </div>
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] lg:border-b border-[#EAE5D9] md:border-r max-md:border-b md:max-lg:border-b">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Veggies & Fungi</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">蔬菜菌藻</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">叶菜、根茎、菌菇、海带、紫菜、芽菜等</p>
+                </div>
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] lg:border-r border-[#EAE5D9] max-md:border-b md:max-lg:border-b">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Nuts & Seeds</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">坚果种子</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">芝麻、亚麻籽、核桃、杏仁、南瓜子等</p>
+                </div>
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] lg:border-r border-[#EAE5D9] md:border-r max-md:border-b">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Mild Fruits</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">温和水果</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">苹果、梨、葡萄、蓝莓、少量应季水果</p>
+                </div>
+                <div class="p-10 transition-colors duration-500 hover:bg-[#F9F7F1] border-transparent">
+                    <p class="text-[10px] text-[#A67C52] tracking-widest uppercase mb-3 font-sans">Natural Drinks</p>
+                    <h3 class="font-serif text-xl font-medium text-[#2C2825] mb-4">天然饮品</h3>
+                    <p class="font-sans text-[14px] text-[#6B5A4D] font-light leading-loose">白开水、糙米茶、大麦茶、味噌汤、姜枣水</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Section -->
+    <section id="guide" class="py-32 bg-[#F4EFE6]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-20 relative max-w-2xl mx-auto">
+                <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">平衡餐盘搭配</h2>
+                <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Balanced Plate Guide</p>
+                <p class="font-sans text-sm text-[#6B5A4D] font-light leading-relaxed">以东方哲学为根，科学营养为尺，让健康饮食融入每一天</p>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-[#A67C52] to-transparent mx-auto mt-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
+                <div class="lg:col-span-1 space-y-8">
+                    <div class="border-b border-[#EAE5D9] pb-6">
+                        <h3 class="font-serif text-xl text-[#2C2825] mb-3">烹饪原则</h3>
+                        <p class="font-sans text-sm text-[#6B5A4D] font-light leading-relaxed">蒸、煮、炖、焯、轻炒<br/>保留营养与食材本味，远离过度加工</p>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl text-[#2C2825] mb-3">生活习惯</h3>
+                        <p class="font-sans text-sm text-[#6B5A4D] font-light leading-relaxed">三餐定时、七分饱、细嚼慢咽<br/>顺应日出日落，规律作息、心情平和</p>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-2 bg-[#FDFBF7] p-12 lg:p-16 flex flex-col items-center justify-center text-center shadow-sm">
+                    <div class="w-48 h-48 rounded-full border border-[#D9C8A9] flex items-center justify-center relative mb-8">
+                        <div class="absolute inset-2 rounded-full border border-dashed border-[#A67C52]/30"></div>
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-[#5A6B4C] mb-1">50%</span>
+                            <span class="font-sans text-xs tracking-widest text-[#6B5A4D]">全谷物</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-2xl text-[#2C2825] mb-4">理想饮食结构</h3>
+                    <p class="font-sans text-[#6B5A4D] font-light tracking-wide">
+                        <span class="text-[#5A6B4C] font-medium">全谷50%</span> + 
+                        <span class="text-[#A67C52] font-medium mx-2">蔬菜30%</span> + 
+                        <span class="text-[#2C2825] font-medium">豆类20%</span>
+                    </p>
+                    <p class="text-xs text-[#8C7A6B] mt-4 tracking-widest uppercase">少油少盐 · 拒绝添加剂</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section & Feedback (Integrated) -->
+    <section id="course" class="py-32 bg-[#F4EFE6] relative overflow-hidden">
+        <!-- 半太极背景色块模拟 -->
+        <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-[#EAE5D9] rounded-l-full opacity-30 pointer-events-none hidden lg:block"></div>
+        
+        <div class="container mx-auto px-6 lg:px-12 max-w-6xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Left: Courses -->
+                <div class="space-y-10">
+                    <div class="mb-12">
+                        <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">活动与课程</h2>
+                        <p class="text-[#8C7A6B] uppercase tracking-[0.2em] text-xs font-sans mb-6">Challenges & Courses</p>
+                        <div class="w-12 h-[1px] bg-[#A67C52]"></div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border-b border-[#D9C8A9] mb-4 bg-[#FDFBF7] rounded-xl px-6">
+                            <button class="accordion-trigger w-full flex items-center justify-between font-serif text-lg md:text-xl font-medium text-[#2C2825] hover:text-[#5A6B4C] py-6 transition-colors text-left" aria-expanded="false">
+                                28天公益植物饮食挑战
+                                <i data-lucide="chevron-down" class="accordion-icon w-6 h-6"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="pt-2 pb-6 font-sans text-[14px] text-[#6B5A4D] font-light leading-[1.8] whitespace-pre-wrap">每年春季举办为期四周的线上公益活动，Carole陪伴大家践行纯植物饮食生活方式。
+四周 = 细胞更新周期 + 饮食习惯养成周期，让你亲眼看见身体的积极变化。
+活动正在规划中，敬请期待！</div>
+                            </div>
+                        </div>
+                        <div class="border-b border-[#D9C8A9] mb-4 bg-[#FDFBF7] rounded-xl px-6">
+                            <button class="accordion-trigger w-full flex items-center justify-between font-serif text-lg md:text-xl font-medium text-[#2C2825] hover:text-[#5A6B4C] py-6 transition-colors text-left" aria-expanded="false">
+                                植物饮食系统课程
+                                <i data-lucide="chevron-down" class="accordion-icon w-6 h-6"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="pt-2 pb-6 font-sans text-[14px] text-[#6B5A4D] font-light leading-[1.8] whitespace-pre-wrap">夏季生活营：7月10日-14日 （共5天，具体安排再出公告）
+秋冬生活营：11月7日-13日 （共7天，两季同时进行）
+地点：大理（遇到更好的开课教室再公告）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Feedback & Image (食育之道) -->
+                <div class="space-y-12 lg:pl-10">
+                    <div class="mb-8">
+                        <h2 class="font-serif text-3xl md:text-4xl font-medium text-[#2C2825] mb-4 tracking-wide">食育之道·学员反馈</h2>
+                        <p class="text-[#A67C52] font-serif tracking-[0.1em] text-lg mb-6">以阴阳哲学探索饮食智慧</p>
+                    </div>
+
+                    <!-- 对应南瓜/谷物的太极拼接图 -->
+                    <div class="relative w-full aspect-square md:aspect-[4/3] bg-[#D9C8A9] rounded-2xl overflow-hidden shadow-lg border-4 border-[#FDFBF7] group">
+                        <img src="./images/yinyang-veggies.jpg" alt="太极蔬菜图" class="absolute inset-0 w-full h-full object-cover z-20 group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="z-10 flex flex-col items-center justify-center h-full text-center p-6 bg-[#FDFBF7]">
+                            <svg class="w-16 h-16 text-[#A67C52] mb-4 opacity-40" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2a10 10 0 0 0 0 20 5 5 0 0 0 0-10 5 5 0 0 1 0-10z"/>
+                                <circle cx="12" cy="7" r="1.5" fill="white"/>
+                                <circle cx="12" cy="17" r="1.5"/>
+                            </svg>
+                            <p class="text-[#8C7A6B] text-xs tracking-widest leading-loose">
+                                [图片占位符]<br/>请将<strong class="text-[#A67C52]">太极南瓜蔬菜拼接图</strong><br/>命名为 <code>yinyang-veggies.jpg</code> 放入 images 文件夹
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-[#FDFBF7] p-6 rounded-xl border-l-4 border-[#A67C52]">
+                            <h4 class="font-serif text-[#2C2825] mb-2 font-medium">学员反馈</h4>
+                            <p class="font-sans text-[15px] text-[#6B5A4D] font-light">"收获颇丰，重新理解了食物与身体的平衡，真正体会到了身土不二的奥义。"</p>
+                        </div>
+                        <div class="bg-[#FDFBF7] p-6 rounded-xl border-l-4 border-[#5A6B4C]">
+                            <h4 class="font-serif text-[#2C2825] mb-2 font-medium">学员反馈</h4>
+                            <p class="font-sans text-[15px] text-[#6B5A4D] font-light">"课程让我学会用自然食材调理体质，厨房变成了我最好的药房。"</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C2825] text-[#FDFBF7] py-20 border-t border-[#4A4036]">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="text-[#A67C52]">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a5 5 0 0 0 0 10 5 5 0 0 1 0 10"></path>
+                                <circle cx="12" cy="7" r="1" fill="currentColor"></circle>
+                                <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl tracking-widest">全植共创厨房</span>
+                    </div>
+                    <p class="font-sans text-[#8C7A6B] text-sm leading-relaxed max-w-sm font-light">
+                        回归自然，顺应天时。<br />
+                        在这里，我们用科学植物饮食，重新建立人与食物、人与土地、人与自身的平衡连接。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-sans text-xs tracking-[0.2em] uppercase text-[#A67C52] mb-6">快捷导航</h4>
+                    <ul class="space-y-4 font-sans text-sm text-[#8C7A6B] font-light">
+                        <li><a href="#ideas" class="hover:text-[#FDFBF7] transition-colors">核心理念</a></li>
+                        <li><a href="#science" class="hover:text-[#FDFBF7] transition-colors">营养科学</a></li>
+                        <li><a href="#guide" class="hover:text-[#FDFBF7] transition-colors">饮食指南</a></li>
+                        <li><a href="#course" class="hover:text-[#FDFBF7] transition-colors">近期课程</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-sans text-xs tracking-[0.2em] uppercase text-[#A67C52] mb-6">联系我们</h4>
+                    <p class="font-sans text-sm text-[#8C7A6B] font-light leading-loose">
+                        微信公众号：全植共创厨房<br />
+                        Email：contact@wholeplant.cn
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-[#4A4036] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-sans text-xs text-[#6B5A4D] font-light">
+                    © <span id="year"></span> 全植共创厨房 Whole Plant Co-creation Kitchen. All rights reserved.
+                </p>
+                <div class="font-sans text-xs text-[#6B5A4D] font-light flex gap-4">
+                    <a href="#" class="hover:text-[#A67C52] transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-[#A67C52] transition-colors">服务条款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Update year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('max-h-0', 'opacity-0', 'py-0');
+                mobileMenu.classList.add('max-h-[500px]', 'opacity-100', 'py-6');
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+            } else {
+                mobileMenu.classList.add('max-h-0', 'opacity-0', 'py-0');
+                mobileMenu.classList.remove('max-h-[500px]', 'opacity-100', 'py-6');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) {
+                    menuBtn.click();
+                }
+            });
+        });
+
+        // Accordion Logic
+        const accordions = document.querySelectorAll('.accordion-trigger');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                
+                // Toggle current
+                this.setAttribute('aria-expanded', !isExpanded);
+                this.classList.toggle('active');
+                
+                const content = this.nextElementSibling;
+                content.classList.toggle('open');
+            });
+        });
+
+        // Smooth Scroll with Target Ring Highlight
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Remove ring from all
+                    document.querySelectorAll('section').forEach(sec => {
+                        sec.classList.remove('nav-active-ring');
+                    });
+                    
+                    // Add ring to target
+                    targetEl.classList.add('nav-active-ring');
+                    setTimeout(() => {
+                        targetEl.classList.remove('nav-active-ring');
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
